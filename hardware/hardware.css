@@ -1,0 +1,290 @@
+/* =========================================================
+   PLAY WITH YOUR BOX & ACCENT COLOURS RIGHT HERE:
+   ========================================================= */
+:root {
+  --bg-dark: #07060b;
+
+  /* Card & Info Panel Background (last number = transparency 0 to 1) */
+  --card-bg: rgba(14, 12, 22, 0.88);
+  --drawer-bg: rgba(12, 10, 20, 0.92);
+
+  /* Box Outline & Glow */
+  --border-glow: rgba(0, 240, 255, 0.45);
+  --border-hover: #ffb830;
+
+  /* Button & Text Accents */
+  --neon-red: #ff2a5f;
+  --neon-gold: #ffb830;
+  --neon-cyan: #00f0ff;
+  --text-main: #ffffff;
+  --text-muted: #d4cde0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Courier New', Courier, monospace;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Full-screen background */
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+.bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(7, 6, 11, 0.15) 35%, rgba(7, 6, 11, 0.65) 100%);
+  pointer-events: none;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Top-left HUD header */
+.hud-header {
+  position: fixed;
+  top: 24px;
+  left: 28px;
+  z-index: 10;
+  background: var(--card-bg);
+  border: 1px solid var(--border-glow);
+  padding: 12px 16px;
+  backdrop-filter: blur(8px);
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--neon-cyan);
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.hud-header h1 {
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--neon-gold);
+}
+
+.hud-header p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Workspace container that shifts deck left when Info Drawer opens */
+.workspace {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  transition: justify-content 0.5s ease;
+}
+
+/* Center Stacked Card Deck */
+.deck-stage {
+  position: relative;
+  width: min(88vw, 420px);
+  height: 330px;
+  perspective: 1200px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shift deck to the left when Learn More is active */
+.workspace.drawer-open .deck-stage {
+  transform: translateX(-22vw);
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.55s ease,
+              border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+}
+
+.card[data-pos="0"] { transform: translate3d(0, 0, 0) scale(1); opacity: 1; z-index: 4; }
+.card[data-pos="1"] { transform: translate3d(14px, 14px, -60px) scale(0.95); opacity: 0.75; z-index: 3; }
+.card[data-pos="2"] { transform: translate3d(28px, 28px, -120px) scale(0.9); opacity: 0.45; z-index: 2; }
+.card[data-pos="hidden"] { transform: translate3d(40px, 40px, -180px) scale(0.85); opacity: 0; z-index: 1; pointer-events: none; }
+
+.card.swiping-out {
+  transform: translate3d(-115%, -18px, -40px) rotate(-10deg) scale(0.92);
+  opacity: 0;
+  z-index: 5;
+}
+
+.card-tag {
+  font-size: 0.72rem;
+  color: var(--neon-cyan);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.card h2 {
+  font-size: 1.35rem;
+  margin: 8px 0 10px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  border: 1px solid var(--neon-red);
+  background: rgba(255, 42, 95, 0.18);
+  color: var(--text-main);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn:hover {
+  background: var(--neon-red);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.14);
+}
+
+.btn-secondary:hover {
+  background: var(--neon-cyan);
+  color: #07060b;
+}
+
+.swipe-hint {
+  font-size: 0.72rem;
+  color: #9e95b0;
+}
+
+/* Right-Side Info Drawer (Matches your red outline sketch) */
+.info-drawer {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  bottom: 28px;
+  width: min(44vw, 520px);
+  background: var(--drawer-bg);
+  border: 1px solid var(--border-hover);
+  box-shadow: -15px 0 45px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: translateX(calc(100% + 40px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.workspace.drawer-open .info-drawer {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.info-drawer h2 {
+  font-size: 1.5rem;
+  color: var(--neon-gold);
+}
+
+.drawer-specs {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid var(--neon-cyan);
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--neon-cyan);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  padding-right: 6px;
+}
+
+.drawer-footer {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Projects</title>
+  <link rel="stylesheet" href="hardware.css" />
+</head>
+<body>
+
+  <!-- Full-Screen Background -->
+  <div class="scene">
+    <img src="../assets/hongkong.gif" alt="Hardware Background Scene" class="bg-image" />
+    <div class="bg-vignette"></div>
+  </div>
+  <div class="scanlines"></div>
+
+  <!-- Top-Left Navigation & Header -->
+  <header class="hud-header">
+    <a href="../index.html" class="back-link">← Terminal</a>
+    <h1>// HARDWARE_LOG</h1>
+    <p id="hud-subtitle">Click card to see next project</p>
+  </header>
+
+  <!-- Main Workspace: Card Deck (Left/Center) + Slide-Out Info Panel (Right) -->
+  <main class="workspace" id="workspace">
+    <section class="deck-stage" id="deck"></section>
+
+    <aside class="info-drawer" id="info-drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="card-tag" id="drawer-tag">SPECS // LOG</span>
+        <button id="drawer-close" class="btn" type="button">✕ Close</button>
+      </div>
+      <h2 id="drawer-title">Project Title</h2>
+      <div class="drawer-specs" id="drawer-specs"></div>
+      <div class="drawer-body" id="drawer-desc"></div>
+      <div class="drawer-footer">
+        <a id="drawer-github" href="#" target="_blank" rel="noopener" class="btn btn-secondary">Open on GitHub ↗</a>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../projects-data.js"></script>
+  <script src="hardware.js"></script>
+</body>
+</html>

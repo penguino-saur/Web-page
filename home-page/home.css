@@ -1,0 +1,421 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1a2b3c;
+}
+
+.app-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* --- LEFT SIDEBAR --- */
+.destination-sidebar {
+  width: 290px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border-right: 2px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  z-index: 10;
+
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.5);
+  z-index: 20;
+}
+
+.sidebar-header {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header h2 {
+  font-size: 1.2rem;
+  color: #005a9c;
+}
+
+.sidebar-header p {
+  font-size: 0.85rem;
+  color: #4a6572;
+}
+
+.destination-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.dest-card {
+  text-align: left;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid #ffffff;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(225,245,255,0.75) 100%);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dest-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 6px 15px rgba(0, 105, 180, 0.18);
+}
+
+.dest-card.active {
+  border-color: #0088cc;
+  background: linear-gradient(180deg, #e0f7ff 0%, #b3e5fc 100%);
+}
+
+.dest-code {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #0077be;
+  letter-spacing: 1px;
+}
+
+/* --- RIGHT MAIN STAGE (FRONT PAGE) --- */
+.main-stage {
+  flex: 1;
+  position: relative;
+  /* Fixed filename: runway-scene.svg */
+  background: url('../assets/runway-scene.svg') no-repeat right bottom / cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  padding: 40px;
+}
+
+/* Dark Night Film Overlay (activates when body has class="night-mode") */
+.main-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.88); /* Adjust 0.88 up/down for darkness */;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+}
+
+body.night-mode .main-stage::before {
+  opacity: 1;
+}
+
+/* Separate Runway Lights Layer (matches runway-scene.svg sizing) */
+.runway-lights-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 2;
+}
+
+body.night-mode .runway-lights-overlay {
+  opacity: 1;
+}
+
+.city-info-card {
+  position: absolute;
+  bottom: 28px;
+  left: 200px; /* Clears the 270px sidebar + 40px gap */
+  z-index: 10;
+  max-width: 500px;
+  padding: 26px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.86) 0%, rgba(235,250,255,0.75) 100%);
+  border: 2px solid #ffffff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 35px rgba(0, 40, 20, 0.2);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #43e97b;
+  color: #064e3b;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.city-info-card h1 {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+  color: #0b2545;
+}
+
+.city-info-card p {
+  line-height: 1.55;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+/* Park your plane right over Runway 17 on the bottom right */
+.runway-area {
+  position: absolute;
+  bottom: 6%;
+  right: 10%; /* Nudge this % left/right if needed so it centers on the dashed line */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 4;
+}
+
+.pixel-plane {
+  width: 300px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 2;
+}
+
+.plane-ground-shadow {
+  width: 150px;
+  height: 22px;
+  background: rgba(15, 35, 10, 0.35);
+  border-radius: 50%;
+  margin-top: -16px;
+  filter: blur(4px);
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3; /* above the background, below the info card (5) and plane (4) */
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.2) 55%,
+    rgba(255, 255, 255, 0.05));
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  animation: bubble-float linear infinite;
+}
+
+@keyframes bubble-float {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { transform: translate(var(--drift), -55vh); }
+  100% { transform: translate(calc(var(--drift) * -0.6), -120vh); opacity: 0; }
+}
+
+/* night time */
+body.night-mode .runway-lights-overlay {
+  opacity: 1;
+  filter: brightness(1.4) saturate(1.8);
+}
+
+body.night-mode #bubbles {
+  display: none;
+}
+
+/* --- CONFIRM BOX --- */
+.confirm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 50, 0.45);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.confirm-overlay.open {
+  display: flex;
+}
+
+.confirm-box {
+  width: 380px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.95) 0%, rgba(235,250,255,0.9) 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 20px 45px rgba(0, 40, 80, 0.3);
+}
+
+.confirm-box h2 {
+  font-size: 1.5rem;
+  color: #0b2545;
+  margin-bottom: 8px;
+}
+
+.confirm-box p {
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid #0088cc;
+}
+
+.btn-primary {
+  background: #0088cc;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #005a9c;
+}
+
+.btn-primary:hover { background: #006fa8; }
+.btn-secondary:hover { background: #e0f7ff; }
+
+/* --- PLANE TAKEOFF --- */
+.runway-area.taking-off {
+  animation: takeoff 2.8s ease-in forwards;
+}
+
+.runway-area.taking-off .plane-ground-shadow {
+  animation: shadow-away 1.6s ease-in forwards;
+}
+
+@keyframes takeoff {
+  0%   { transform: translateY(0) scale(1); }
+  20%  { transform: translateY(-3vh) scale(1); }   /* slow start, like taxiing */
+  100% { transform: translateY(-125vh) scale(1.7); } /* speeds up and grows as it lifts off */
+}
+
+@keyframes shadow-away {
+  to { opacity: 0; transform: scale(0.5); }
+}
+
+/* Collapsible Category Groups (Hardware / Software) */
+.nav-group {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #d8e4ef;
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-group:hover {
+  border-color: #7cc4fa;
+  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.08);
+}
+
+.nav-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Three-dashes toggle button */
+.collapse-btn {
+  background: #e6f2fa;
+  border: 1px solid #bcdbf0;
+  color: #0f4c81;
+  font-size: 1rem;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.collapse-btn:hover {
+  background: #cde6f7;
+}
+
+/* Category name button next to the three dashes */
+.group-title-btn {
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 2px 0;
+  color: #102a43;
+}
+
+.group-title-btn strong {
+  font-size: 0.98rem;
+  color: #102a43;
+}
+
+.group-title-btn:hover strong {
+  color: #0284c7;
+}
+
+/* Indented sub-project list */
+.project-sublist {
+  list-style: none;
+  margin: 8px 0 2px 14px;
+  padding-left: 12px;
+  border-left: 2px dashed #bcdbf0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Hide list when collapsed */
+.nav-group:not(.open) .project-sublist {
+  display: none;
+}
+
+.project-link-btn {
+  background: none;
+  border: none;
+  text-align: left;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: #334e68;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+}
+
+.project-link-btn:hover {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding-left: 12px;
+}

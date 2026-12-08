@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cruising...</title>
+  <link rel="stylesheet" href="takeoff.css" />
+</head>
+<body>
+  <div class="flight-scene" id="flightScene">
+    <!-- Background Pixel Ocean & Sky GIF -->
+    <img src="../assets/slow-waves-blue-gulls.gif" class="bg-ocean" alt="Pixel ocean sky" />
+
+    <!-- Top Loading Pill -->
+    <div class="status-pill" id="statusPill">
+      <span class="dot"></span> Cruising to Personal Projects...
+    </div>
+
+    <!-- Container where JS spawns trailing pixel cloud puffs -->
+    <div class="trail-layer" id="trailLayer"></div>
+
+    <!-- Plane + Ocean Shadow Rig (Moves horizontally together) -->
+    <div class="plane-rig" id="planeRig">
+      <img src="../assets/plane-flying.png" class="plane" id="plane" alt="Flying plane" />
+      <div class="ocean-shadow"></div>
+    </div>
+
+    <!-- Placeholder for your bird animation later -->
+    <div id="birdLayer"></div>
+
+    <!-- Skip Hint & Transition Fade -->
+    <div class="skip-hint">click anywhere to skip</div>
+    <div class="fade-overlay" id="fadeOverlay"></div>
+  </div>
+
+  <script src="takeoff.js"></script>
+</body>
+</html>

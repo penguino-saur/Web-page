@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eva Portfolio</title>
+  <link rel="stylesheet" href="home-page/home.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+    
+    <!-- LEFT SIDEBAR: Scrollable Destination Board -->
+    <aside class="destination-sidebar">
+      <div class="sidebar-header">
+        <h2>✈️ FLIGHT BOARD</h2>
+        <p>Select a destination</p>
+      </div>
+
+      <div class="destination-list">
+        <!-- HOME Card -->
+        <button class="dest-card active" type="button">
+          <span class="dest-code">HOME</span>
+          <strong>Current City (About Me)</strong>
+          <small>Status: Parked on Runway</small>
+        </button>
+
+        <!-- Populated automatically from projects-data.js -->
+        <div id="dynamicDestinations" class="dynamic-destinations"></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN STAGE: Front Page ("Current City") -->
+    <main class="main-stage">
+      <img src="assets/runway-lights.svg" alt="" class="runway-lights-overlay" />
+
+      <section class="city-info-card">
+        <span class="badge">📍 CURRENT LOCATION: SYDNEY, AU</span>
+        <h1>Welcome Aboard</h1>
+        <p>
+          Hi, I'm Eva! Computer Engineering student, builder of hardware &amp; software projects, and serial side-quest enthusiast.
+          This website is just a place for me to display all the work and projects I have done. 
+        </p>
+        <p>
+          Pick a destination on the flight board to take off and explore my work.
+        </p>
+      </section>
+
+      <div class="bubbles" id="bubbles"></div>
+
+      <div class="runway-area">
+        <img src="assets/initial-plane.png" alt="EA Pixel Plane" class="pixel-plane" />
+        <div class="plane-ground-shadow"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Boarding Confirmation Modal -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <span class="badge">✈️ BOARDING</span>
+      <h2 id="confirmTitle">Ready for takeoff?</h2>
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" id="confirmCancel" type="button">Stay on the runway</button>
+        <button class="btn-primary" id="confirmGo" type="button">Take off</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load shared project data first, then home.js -->
+  <script src="projects-data.js"></script>
+  <script src="home-page/home.js"></script>
+</body>
+</html>
